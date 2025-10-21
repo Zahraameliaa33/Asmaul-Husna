@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Asmaul Husna — Amelia's Du'a Page</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --muted:#6b7280; --accent:#0ea5a4; --glass: rgba(255,255,255,0.6);
+    }
+    [data-theme='dark']{
+      --bg:#0b1220; --card:#0f1724; --muted:#9ca3af; --accent:#60a5fa; --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background: linear-gradient(120deg,var(--bg),#ffffff);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      padding:18px;
+      color:var(--muted);
+    }
+
+    /* Top */
+    .top{display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;width:100%}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    h1{margin:0;font-size:20px;color:var(--muted)}
+    .muted.small{color:var(--muted);font-size:12px}
+    .controls{display:flex;gap:8px;align-items:center}
+    .search{padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);min-width:220px}
+    .themeToggle, .favToggleTop{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer}
+    .favToggleTop{background:var(--accent);color:white;border:0}
+
+    /* Tabs utama */
+    .tabs{display:flex;justify-content:center;gap:8px;max-width:1100px;margin:0 auto}
+    .tab{padding:10px 18px;cursor:pointer;font-weight:600;color:#475569;border-radius:10px;background:#eef2f7}
+    .tab.active{background:var(--accent);color:#fff}
+
+    /* Main layout */
+    main{max-width:1100px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:16px}
+
+    /* Grid (Asmaul Husna) */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+    .arab{font-size:22px;text-align:right;font-weight:600}
+    .trans{font-size:14px;color:var(--muted)}
+    .meaning{font-size:13px;color:var(--muted)}
+    .small{font-size:12px;color:var(--muted)}
+
+    /* Doa page layout (sidebar tabs at left) */
+    .doa-wrap{display:flex;gap:18px;align-items:flex-start}
+    .sidebar{min-width:160px;background:linear-gradient(180deg,#eef2f7,#ffffff);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+    .side-tab{padding:10px;border-radius:10px;text-align:center;font-weight:600;cursor:pointer;color:#475569;background:transparent}
+    .side-tab.active{background:var(--accent);color:#fff}
+    .doa-content{flex:1;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+
+    /* Modal */
+    .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.35)}
+    .modal.show{display:flex}
+    .modal-inner{width:100%;max-width:720px;background:var(--card);border-radius:12px;padding:18px;box-shadow:0 30px 60px rgba(2,6,23,0.3)}
+    .modal .arab{font-size:34px;text-align:right}
+    .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+    .pill{padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;background:var(--accent);color:white}
+
+    /* modal inner tabs */
+    .modal-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+    .modal-tab{padding:8px 12px;border-radius:8px;background:#eef2f7;cursor:pointer;font-weight:600}
+    .modal-tab.active{background:var(--accent);color:#fff}
+
+    footer{max-width:1100px;margin:0 auto;color:var(--muted);font-size:13px;text-align:center;padding:10px 0}
+
+    @media (max-width:720px){
+      .doa-wrap{flex-direction:column}
+      .sidebar{width:100%;display:flex;flex-direction:row;gap:8px;overflow:auto;padding:8px}
+      .side-tab{text-align:center;white-space:nowrap;flex:0 0 auto}
+      .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+      .top{padding:0 6px}
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">AH</div>
+      <div>
+        <h1>Asmaul Husna</h1>
+        <div class="muted small">99 Names — transliteration & meanings</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" class="search" placeholder="Search name or meaning...">
+      <button id="favBtn" class="favToggleTop">Favorites</button>
+      <button id="themeBtn" class="themeToggle">Toggle Theme</button>
+    </div>
+  </div>
+
+  <!-- Tabs utama -->
+  <div class="tabs">
+    <div class="tab active" data-target="asmaul">Asmaul Husna</div>
+    <div class="tab" data-target="doa">Doa-doa</div>
+  </div>
+
+  <main>
+    <!-- Asmaul Husna view -->
+    <section id="asmaul" class="view">
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- Doa-doa view -->
+    <section id="doa" class="view" style="display:none">
+      <h2 style="margin:0 0 8px 0">Doa-doa</h2>
+      <div class="doa-wrap">
+        <nav class="sidebar" id="doaSidebar">
+          <div class="side-tab active" data-side="harian">Harian</div>
+          <div class="side-tab" data-side="ibadah">Ibadah</div>
+          <div class="side-tab" data-side="perlindungan">Perlindungan</div>
+          <div class="side-tab" data-side="dzikir">Dzikir</div>
+        </nav>
+
+        <div class="doa-content">
+          <div id="harian" class="side-content">
+            <h3>Doa Harian</h3>
+            <p><strong>Doa Sebelum Tidur</strong></p>
+            <p dir="rtl" style="font-size:20px;margin:6px 0">بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ</p>
+            <p><strong>Transliterasi:</strong></p>
+            <p> Bismika Allahumma ahya wa bismika amut</p>
+            <p><strong>Arti:</strong></p>
+            <p>“Dengan nama-Mu ya Allah aku hidup dan dengan nama-Mu aku mati.”</p>
+            <hr>
+            <p><strong>Doa Bangun Tidur</strong></p>
+            <p dir="rtl" style="font-size:18px;margin:6px 0">الْـحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا</p>
+            <p><strong>Transliterasi:</strong></p>
+            <p>Bismika Allahumma ahya wa bismika amut </p>
+            <p><strong>Arti:</strong></p>
+            <p>“Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami.”</p>
+          </div>
+
+          <div id="ibadah" class="side-content" style="display:none">
+            <h3>Doa Ibadah</h3>
+            <p><strong>On progress</strong></p>
+            <p dir="rtl" style="font-size:18px;margin:6px 0">اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ...</p>
+            <p>“On progress"</p>
+            <hr>
+            <p><strong>On progress</strong></p>
+            <p dir="rtl" style="font-size:18px;margin:6px 0">اللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ</p>
+            <p>“On progress”</p>
+          </div>
+
+          <div id="perlindungan" class="side-content" style="display:none">
+            <h3>Doa Perlindungan</h3>
+            <p><strong>Doa Berlindung</strong></p>
+            <p dir="rtl" style="font-size:18px;margin:6px 0">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ...</p>
+            <p>“Aku berlindung dengan kalimat Allah yang sempurna dari kejahatan makhluk-Nya.”</p>
+            <hr>
+            <p><strong>Doa Malam</strong></p>
+            <p dir="rtl" style="font-size:16px;margin:6px 0">بِاسْمِ اللَّهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ</p>
+            <p>“Dengan nama Allah yang bersama nama-Nya tidak ada yang membahayakan...”</p>
+          </div>
+
+          <div id="dzikir" class="side-content" style="display:none">
+            <h3>Dzikir</h3>
+            <p><strong>Dzikir Pagi</strong></p>
+            <p dir="rtl" style="font-size:16px;margin:6px 0">سُبْحَانَ الله</p>
+            <p><strong>Transliterasi:</strong></p>
+            <p>Subhanallah</p>
+            <hr>
+            <p><strong>Doa Singkat</strong></p>
+            <p>رَبِّ زِدْنِي عِلْمًا — Rabbi zidni 'ilma (Ya Rabb, tambahkanlah ilmuku)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with intention. Use it as your du'a page.</footer>
+
+  <!-- Modal -->
+  <!-- Modal -->
+<div id="modal" class="modal" role="dialog" aria-hidden="true">
+  <div class="modal-inner" role="document">
+    <div class="modal-tabs" id="modalTabs">
+      <div class="modal-tab active" data-mtab="info">Nama</div>
+      <div class="modal-tab" data-mtab="dua">Do'a</div>
+    </div>
+
+    <div id="mt-info">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+        <!-- Meaning & Transliteration di kiri -->
+        <div style="flex:1; text-align:left; min-width:180px">
+          <div class="trans" id="modalTrans"></div>
+          <div class="muted small">Meaning</div>
+          <div id="modalMeaning" style="font-weight:600;color:var(--muted)"></div>
+        </div>
+
+        <!-- Arab di kanan -->
+        <div style="flex:1; text-align:right; min-width:120px">
+          <div class="arab" id="modalArabic"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mt-dua" style="display:none;margin-top:12px">
+      <h4 style="margin:0 0 6px 0">Do'a terkait (contoh)</h4>
+      <p id="modalDua">Tulis doa singkat di sini, atau biarkan kosong untuk catatan pribadi.</p>
+    </div>
+
+    <div class="actions">
+      <button id="prevBtn" class="pill">◀ Previous</button>
+      <button id="nextBtn" class="pill">Next ▶</button>
+      <button id="favToggle" class="pill">Add to Favorites</button>
+      <button id="closeBtn" class="pill">Close</button>
+    </div>
+  </div>
+</div>
+
+  <script>
+    // ---------- Data ----------
+    const names = [
+      {arabic:'الرَّحْمَنُ', translit:'Ar-Rahman', meaning_en:'The All-Compassionate', meaning_id:'Yang Maha Pengasih'},
+      {arabic:'الرَّحِيمُ', translit:'Ar-Raheem', meaning_en:'The All-Merciful', meaning_id:'Yang Maha Penyayang'},
+      {arabic:'الْمَلِكُ', translit:'Al-Malik', meaning_en:'The Absolute Ruler, The King', meaning_id:'Yang Maha Merajai'},
+      {arabic:'الْقُدُّوسُ', translit:'Al-Quddus', meaning_en:'The Pure, The Most Holy', meaning_id:'Yang Maha Suci'},
+      {arabic:'السَّلاَمُ', translit:'As-Salam', meaning_en:'The Source of Peace', meaning_id:'Yang Maha Memberi Ketenangan'},
+      {arabic:'الْمُؤْمِنُ', translit:"Al-Mu'min", meaning_en:'Giver of Faith and Security', meaning_id:'Yang Maha Memberi Keamanan dan Iman'},
+      {arabic:'الْمُهَيْمِنُ', translit:'Al-Muhaymin', meaning_en:'The Guardian, The Preserver', meaning_id:'Yang Maha Memelihara'},
+      {arabic:'الْعَزِيزُ', translit:'Al-Aziz', meaning_en:'The Almighty', meaning_id:'Yang Maha Perkasa'},
+      {arabic:'الْجَبَّارُ', translit:'Al-Jabbar', meaning_en:'The Compeller, Restorer', meaning_id:'Yang Maha Memaksa, Memperbaiki'},
+      {arabic:"الْمُتَكَبِّرُ", translit:"Al-Mutakabbir", meaning_en:"The Supreme, Majestic", meaning_id:"Yang Maha Megah, Menakjubkan"},
+      {arabic:'الْخَالِقُ', translit:'Al-Khaliq', meaning_en:'The Creator', meaning_id:'Yang Maha Pencipta'},
+      {arabic:'الْبَارِئُ', translit:'Al-Bari', meaning_en:'The Evolver, The Maker', meaning_id:'Yang Maha Membentuk, Pencipta'},
+      {arabic:"الْمُصَوِّرُ", translit:"Al-Musawwir", meaning_en:"The Shaper of Beauty", meaning_id:"Yang Maha Membentuk dengan Sempurna"},
+      {arabic:"الْغَفَّارُ", translit:"Al-Ghaffar", meaning_en:"The Great Forgiver", meaning_id:"Yang Maha Pengampun"},
+      {arabic:"الْقَهَّارُ", translit:"Al-Qahhar", meaning_en:"The All-Prevailing One", meaning_id:"Yang Maha Menaklukkan Segala Sesuatu"},
+      {arabic:"الْوَهَّابُ", translit:"Al-Wahhab", meaning_en:"The Supreme Bestower", meaning_id:"Yang Maha Pemberi"},
+      {arabic:"الرَّزَّاقُ", translit:"Ar-Razzaq", meaning_en:"The Provider", meaning_id:"Yang Maha Pemberi Rezeki"},
+      {arabic:"الْفَتَّاحُ", translit:"Al-Fattah", meaning_en:"The Opener, The Victory Giver", meaning_id:"Yang Maha Membuka Pintu Kemenangan"},
+      {arabic:"اَلْعَلِيْمُ", translit:"Al-Alim", meaning_en:"The All-Knowing", meaning_id:"Yang Maha Mengetahui Segala Sesuatu"},
+      {arabic:"الْقَابِضُ", translit:"Al-Qabid", meaning_en:"The Withholder", meaning_id:"Yang Maha Menyempitkan"},
+      {arabic:"الْبَاسِطُ", translit:"Al-Basit", meaning_en:"The Expander", meaning_id:"Yang Maha Melapangkan"},
+      {arabic:"الْخَافِضُ", translit:"Al-Khafid", meaning_en:"The Abaser", meaning_id:"Yang Maha Merendahkan"},
+      {arabic:"الرَّافِعُ", translit:"Ar-Rafi'", meaning_en:"The Exalter", meaning_id:"Yang Maha Meninggikan"},
+      {arabic:"المُعِزُّ", translit:"Al-Mu'izz", meaning_en:"The Honourer", meaning_id:"Yang Maha Memuliakan"},
+      {arabic:"المُذِلُّ", translit:"Al-Mudhill", meaning_en:"The Dishonourer", meaning_id:"Yang Maha Menghinakan"},
+      {arabic:"السَّمِيعُ", translit:"As-Sami'", meaning_en:"The All-Hearing", meaning_id:"Yang Maha Mendengar"},
+      {arabic:"البَصِيرُ", translit:"Al-Basir", meaning_en:"The All-Seeing", meaning_id:"Yang Maha Melihat"},
+      {arabic:"الحَكَمُ", translit:"Al-Hakam", meaning_en:"The Judge", meaning_id:"Yang Maha Menetapkan"},
+      {arabic:"العَدْلُ", translit:"Al-‘Adl", meaning_en:"The Utterly Just", meaning_id:"Yang Maha Adil"},
+      {arabic:"اللَّطِيفُ", translit:"Al-Latif", meaning_en:"The Subtle One, The Most Gentle", meaning_id:"Yang Maha Lembut"},
+      {arabic:"الخَبِيرُ", translit:"Al-Khabir", meaning_en:"The All-Aware", meaning_id:"Yang Maha Mengetahui Segala Sesuatu"},
+      {arabic:"الحَلِيمُ", translit:"Al-Halim", meaning_en:"The Forbearing, The Clement", meaning_id:"Yang Maha Penyantun"},
+      {arabic:"الْعَظِيمُ", translit:"Al-Azim", meaning_en:"The Magnificent, The Supreme", meaning_id:"Yang Maha Agung"},
+      {arabic:"الغَفُورُ", translit:"Al-Ghafur", meaning_en:"The Great Forgiver", meaning_id:"Yang Maha Pengampun"},
+      {arabic:"الشَّكُورُ", translit:"Ash-Shakur", meaning_en:"The Most Appreciative", meaning_id:"Yang Maha Mensyukuri"},
+      {arabic:"العَلِيُّ", translit:"Al-Aliyy", meaning_en:"The Most High, The Exalted", meaning_id:"Yang Maha Tinggi"},
+      {arabic:"الْكَبِيرُ", translit:"Al-Kabir", meaning_en:"The Most Great", meaning_id:"Yang Maha Besar"},
+      {arabic:"الحَفِيظُ", translit:"Al-Hafiz", meaning_en:"The Preserver", meaning_id:"Yang Maha Memelihara"},
+      {arabic:"المُقيِتُ", translit:"Al-Muqit", meaning_en:"The Sustainer", meaning_id:"Yang Maha Memberi Kecukupan"},
+      {arabic:"الحسِيبُ", translit:"Al-Hasib", meaning_en:"The Reckoner", meaning_id:"Yang Maha Menghitung Segala Sesuatu"},
+      {arabic:"الجَلِيلُ", translit:"Al-Jalil", meaning_en:"The Majestic", meaning_id:"Yang Maha Agung, Mulia"},
+      {arabic:"الكَرِيمُ", translit:"Al-Karim", meaning_en:"The Most Generous", meaning_id:"Yang Maha Pemurah"},
+      {arabic:"الرَّقِيبُ", translit:"Ar-Raqib", meaning_en:"The Watchful", meaning_id:"Yang Maha Mengawasi"},
+      {arabic:"المُجِيبُ", translit:"Al-Mujib", meaning_en:"The Responsive", meaning_id:"Yang Maha Mengabulkan"},
+      {arabic:"الوَاسِعُ", translit:"Al-Wasi'", meaning_en:"The All-Encompassing, The Vast", meaning_id:"Yang Maha Luas"},
+      {arabic:"الحَكِيمُ", translit:"Al-Hakim", meaning_en:"The Perfectly Wise", meaning_id:"Yang Maha Bijaksana"},
+      {arabic:"الوَدُودُ", translit:"Al-Wadud", meaning_en:"The Most Loving", meaning_id:"Yang Maha Penyayang"},
+      {arabic:"المَجِيدُ", translit:"Al-Majid", meaning_en:"The Most Glorious", meaning_id:"Yang Maha Mulia"},
+      {arabic:"البَاعِثُ", translit:"Al-Ba'ith", meaning_en:"The Resurrector", meaning_id:"Yang Maha Membangkitkan"},
+      {arabic:"الشَّهِيدُ", translit:"Ash-Shahid", meaning_en:"The All-Witnessing", meaning_id:"Yang Maha Menyaksikan Segala Sesuatu"},
+      {arabic:"الْحَقُّ", translit:"Al-Haqq", meaning_en:"The Absolute Truth", meaning_id:"Yang Maha Benar, Hakiki"},
+      {arabic:"الوَكِيلُ", translit:"Al-Wakil", meaning_en:"The Trustee, The Dependable", meaning_id:"Yang Maha Menjaga, Memelihara"},
+      {arabic:"القَوِيُّ", translit:"Al-Qawiyy", meaning_en:"The All-Strong", meaning_id:"Yang Maha Kuat"},
+      {arabic:"المَتِينُ", translit:"Al-Matin", meaning_en:"The Firm, The Steadfast", meaning_id:"Yang Maha Kokoh, Teguh"},
+      {arabic:"الْوَلِيُّ", translit:"Al-Waliyy", meaning_en:"The Protecting Friend", meaning_id:"Yang Maha Melindungi, Pelindung"},
+      {arabic:"الْحَمِيدُ", translit:"Al-Hamid", meaning_en:"The Praiseworthy", meaning_id:"Yang Maha Terpuji"},
+      {arabic:"المُحْصِي", translit:"Al-Muhsi", meaning_en:"The Accounter, The Numberer", meaning_id:"Yang Maha Menghitung Segala Sesuatu"},
+      {arabic:"المُبْدِئُ", translit:"Al-Mubdi'", meaning_en:"The Originator", meaning_id:"Yang Maha Memulai, Pencipta Awal"},
+      {arabic:"المُعِيدُ", translit:"Al-Mu'id", meaning_en:"The Restorer, The Reinstater", meaning_id:"Yang Maha Mengembalikan"},
+      {arabic:"المُحْيِي", translit:"Al-Muhyi", meaning_en:"The Giver of Life", meaning_id:"Yang Maha Menghidupkan"},
+      {arabic:"المُمِيتُ", translit:"Al-Mumit", meaning_en:"The Taker of Life", meaning_id:"Yang Maha Mematikan"},
+      {arabic:"الْحَيُّ", translit:"Al-Hayy", meaning_en:"The Ever-Living", meaning_id:"Yang Maha Hidup"},
+      {arabic:"الْقَيُّومُ", translit:"Al-Qayyum", meaning_en:"The Self-Subsisting, The Sustainer", meaning_id:"Yang Maha Mandiri, Penopang Segala Sesuatu"},
+      {arabic:"الْوَاجِدُ", translit:"Al-Wajid", meaning_en:"The Finder, The Perceiver", meaning_id:"Yang Maha Menemukan"},
+      {arabic:"الْمَاجِدُ", translit:"Al-Majid", meaning_en:"The Most Glorious", meaning_id:"Yang Maha Mulia"},
+      {arabic:"الواحِدُ", translit:"Al-Wahid", meaning_en:"The One, Unique", meaning_id:"Yang Maha Esa, Tunggal"},
+      {arabic:"الصَّمَدُ", translit:"As-Samad", meaning_en:"The Eternal, The Absolute", meaning_id:"Yang Maha Dibutuhkan Segala Makhluk, Mandiri"},
+      {arabic:"الْقَادِرُ", translit:"Al-Qadir", meaning_en:"The All-Powerful", meaning_id:"Yang Maha Berkuasa"},
+      {arabic:"الْمُقْتَدِرُ", translit:"Al-Muqtadir", meaning_en:"The Creator of All Power", meaning_id:"Yang Maha Menentukan Segala Kekuasaan"},
+      {arabic:"المُقَدِّمُ", translit:"Al-Muqaddim", meaning_en:"The Expediter, The Promoter", meaning_id:"Yang Maha Mendahulukan"},
+      {arabic:"المُؤَخِّرُ", translit:"Al-Mu'akhkhir", meaning_en:"The Delayer", meaning_id:"Yang Maha Mengakhirkan"},
+      {arabic:"الأوَّلُ", translit:"Al-Awwal", meaning_en:"The First", meaning_id:"Yang Maha Awal"},
+      {arabic:"الآخِرُ", translit:"Al-Akhir", meaning_en:"The Last", meaning_id:"Yang Maha Akhir"},
+      {arabic:"الظَّاهِرُ", translit:"Az-Zahir", meaning_en:"The Manifest", meaning_id:"Yang Maha Nyata, Tampak"},
+      {arabic:"الباطِنُ", translit:"Al-Batin", meaning_en:"The Hidden, The Unseen", meaning_id:"Yang Maha Ghaib, Tersembunyi"},
+      {arabic:"الْوَالِي", translit:"Al-Wali", meaning_en:"The Sole Governor", meaning_id:"Yang Maha Mengatur, Pelindung"},
+      {arabic:"المُتَعَالِي", translit:"Al-Muta'ali", meaning_en:"The Self Exalted", meaning_id:"Yang Maha Tinggi, Luhur"},
+      {arabic:"البَرُّ", translit:"Al-Barr", meaning_en:"The Source of All Goodness", meaning_id:"Yang Maha Pemberi Kebaikan"},
+      {arabic:"التَّوَابُ", translit:"At-Tawwab", meaning_en:"The Acceptor of Repentance", meaning_id:"Yang Maha Penerima Taubat"},
+      {arabic:"الْمُنْتَقِمُ", translit:"Al-Muntaqim", meaning_en:"The Avenger", meaning_id:"Yang Maha Pembalas"},
+      {arabic:"العَفُوُّ", translit:"Al-'Afuww", meaning_en:"The Pardoner", meaning_id:"Yang Maha Pemaaf"},
+      {arabic:"الرَّؤُوفُ", translit:"Ar-Ra'uf", meaning_en:"The Most Kind", meaning_id:"Yang Maha Penyayang"},
+      {arabic:"مَالِكُ الْمُلْكِ", translit:"Malik-ul-Mulk", meaning_en:"The Owner of All", meaning_id:"Yang Maha Menguasai Segala Kekuasaan"},
+      {arabic:"ذُوالْجَلاَلِ وَالإكْرَامِ", translit:"Dhul-Jalali wal-Ikram", meaning_en:"Lord of Glory and Honour", meaning_id:"Yang Maha Mulia dan Maha Pemulia"},
+      {arabic:"المُقْسِطُ", translit:"Al-Muqsit", meaning_en:"The Just", meaning_id:"Yang Maha Adil"},
+      {arabic:"الْجَامِعُ", translit:"Al-Jami'", meaning_en:"The Gatherer", meaning_id:"Yang Maha Mengumpulkan"},
+      {arabic:"الغَنيُّ", translit:"Al-Ghaniyy", meaning_en:"The Self-Sufficient, The Rich", meaning_id:"Yang Maha Kaya, Mandiri"},
+      {arabic:"المُغْنِي", translit:"Al-Mughni", meaning_en:"The Enricher", meaning_id:"Yang Maha Memberi Kekayaan"},
+      {arabic:"الْمَانِعُ", translit:"Al-Mani'", meaning_en:"The Preventer", meaning_id:"Yang Maha Mencegah, Melarang"},
+      {arabic:"الضَّارَّ", translit:"Ad-Darr", meaning_en:"The Distresser", meaning_id:"Yang Maha Memberi Bahaya"},
+      {arabic:"النَّافِعُ", translit:"An-Nafi'", meaning_en:"The Propitious, The Benefactor", meaning_id:"Yang Maha Memberi Manfaat"},
+      {arabic:"النُّورُ", translit:"An-Nur", meaning_en:"The Light", meaning_id:"Yang Maha Menyinari Segala Sesuatu"},
+      {arabic:"الْهَادِي", translit:"Al-Hadi", meaning_en:"The Guide", meaning_id:"Yang Maha Memberi Petunjuk"},
+      {arabic:"الْبَدِيعُ", translit:"Al-Badi'", meaning_en:"The Incomparable Originator", meaning_id:"Yang Maha Pencipta, Tiada Bandingan"},
+      {arabic:"الْبَاقِي", translit:"Al-Baqi", meaning_en:"The Everlasting", meaning_id:"Yang Maha Kekal"},
+      {arabic:"الوَارِثُ", translit:"Al-Warith", meaning_en:"The Inheritor", meaning_id:"Yang Maha Pewaris"},
+      {arabic:"الرَّشِيدُ", translit:"Ar-Rashid", meaning_en:"The Guide to the Right Path", meaning_id:"Yang Maha Pandai, Pemberi Petunjuk"},
+      {arabic:"الصَّبُورُ", translit:"As-Sabur", meaning_en:"The Patient One", meaning_id:"Yang Maha Sabar"},
+      {arabic:"الْغَفَّارُ", translit:"Al-Ghaffar", meaning_en:"The Great Forgiver", meaning_id:"Yang Maha Pengampun"}
+    ];
+
+    // ---------- Elements ----------
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const favBtn = document.getElementById('favBtn');
+    const themeBtn = document.getElementById('themeBtn');
+
+    // modal elements
+    const modal = document.getElementById('modal');
+    const modalArabic = document.getElementById('modalArabic');
+    const modalTrans = document.getElementById('modalTrans');
+    const modalMeaning = document.getElementById('modalMeaning');
+    const modalDua = document.getElementById('modalDua');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const favToggle = document.getElementById('favToggle');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // modal tab buttons
+    const mTabButtons = document.querySelectorAll('.modal-tab');
+
+    // state
+    let showFavOnly = false;
+    let current = null;
+    let currentIndex = 0;
+
+    // ---------- Favorites storage ----------
+    function loadFavorites(){
+      try { return JSON.parse(localStorage.getItem('ah_favs')||'[]'); }
+      catch(e){ return []; }
+    }
+    function saveFavorites(list){ localStorage.setItem('ah_favs', JSON.stringify(list)); }
+    function isFav(item){ return loadFavorites().some(i=>i.arabic===item.arabic); }
+
+    // ---------- Render grid ----------
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(item=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="arab">${item.arabic}</div>
+          <div class="trans">${item.translit}</div>
+          <div class="meaning">${item.meaning_en}</div>
+          <div class="small">Click for detail</div>
+        `;
+        card.addEventListener('click', ()=> openModalByItem(item));
+        grid.appendChild(card);
+      });
+    }
+
+    // ---------- Modal logic ----------
+    function openModalByItem(item){
+      current = item;
+      currentIndex = names.findIndex(n=>n.arabic===item.arabic);
+      showModalInfo(item);
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function showModalInfo(item){
+      modalArabic.textContent = item.arabic || '';
+      modalTrans.textContent = item.translit || '';
+      modalMeaning.innerHTML = (item.meaning_en && item.meaning_id)
+        ? `${item.meaning_en}<br><span class="muted small">${item.meaning_id}</span>`
+        : (item.meaning_en || item.meaning_id || '');
+      // example dua placeholder (you can replace with real dua data later)
+      modalDua.textContent = item.dua || 'Bentar dulu, capek nanti lanjut lagi wkwk!';
+      favToggle.textContent = isFav(item) ? 'Remove Favorite' : 'Add to Favorites';
+      setActiveModalTab('info');
+    }
+
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    prevBtn.addEventListener('click', ()=>{
+      if(typeof currentIndex !== 'number') return;
+      currentIndex = (currentIndex - 1 + names.length) % names.length;
+      current = names[currentIndex];
+      showModalInfo(current);
+    });
+
+    nextBtn.addEventListener('click', ()=>{
+      if(typeof currentIndex !== 'number') return;
+      currentIndex = (currentIndex + 1) % names.length;
+      current = names[currentIndex];
+      showModalInfo(current);
+    });
+
+    favToggle.addEventListener('click', ()=>{
+      if(!current) return;
+      const list = loadFavorites();
+      const exists = list.some(i=>i.arabic===current.arabic);
+      if(exists){
+        const next = list.filter(i=>i.arabic!==current.arabic);
+        saveFavorites(next);
+        favToggle.textContent = 'Add to Favorites';
+      } else {
+        list.push(current);
+        saveFavorites(list);
+        favToggle.textContent = 'Remove Favorite';
+      }
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=> { if(e.target === modal) closeModal(); });
+
+    // modal tab switching
+    mTabButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        const key = btn.getAttribute('data-mtab');
+        setActiveModalTab(key);
+      });
+    });
+    function setActiveModalTab(key){
+      mTabButtons.forEach(b=> b.classList.toggle('active', b.getAttribute('data-mtab')===key));
+      document.getElementById('mt-info').style.display = key==='info' ? '' : 'none';
+      document.getElementById('mt-dua').style.display = key==='dua' ? '' : 'none';
+    }
+
+    // ---------- Search ----------
+    search.addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = names.filter(n=>{
+        const trans = (n.translit||'').toLowerCase();
+        const meaning = (n.meaning_en||'').toLowerCase();
+        return n.arabic.includes(q) || trans.includes(q) || meaning.includes(q);
+      });
+      render(filtered);
+    });
+
+    // ---------- Favorites toggle on top ----------
+    favBtn.addEventListener('click', ()=>{
+      showFavOnly = !showFavOnly;
+      favBtn.textContent = showFavOnly ? 'Show All' : 'Favorites';
+      if(showFavOnly) render(loadFavorites()); else render(names);
+    });
+
+    // ---------- Theme toggle ----------
+    themeBtn.addEventListener('click', ()=>{
+      const el = document.body;
+      const cur = el.getAttribute('data-theme');
+      el.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+    });
+
+    // ---------- Tabs utama ----------
+    document.querySelectorAll('.tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-target');
+        document.querySelectorAll('main section').forEach(sec => sec.style.display = 'none');
+        document.getElementById(target).style.display = '';
+      });
+    });
+
+    // ---------- Doa sidebar tabs ----------
+    document.querySelectorAll('.side-tab').forEach(s=>{
+      s.addEventListener('click', ()=>{
+        document.querySelectorAll('.side-tab').forEach(x=>x.classList.remove('active'));
+        s.classList.add('active');
+        const side = s.getAttribute('data-side');
+        document.querySelectorAll('.side-content').forEach(c=> c.style.display = 'none');
+        const el = document.getElementById(side);
+        if(el) el.style.display = '';
+      });
+    });
+
+    // ---------- Initial render ----------
+    render(names);
+  </script>
+</body>
+</html>
